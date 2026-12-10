@@ -3,6 +3,7 @@ import java.util.List;
 
 public class CarSimulator {
     private List<Car> cars = new ArrayList<>();
+    private List<SimulationObserver> observers = new ArrayList<>();
     private int width;
     private int height;
 
@@ -11,8 +12,26 @@ public class CarSimulator {
         this.height = height;
     }
 
+    public void addObserver(SimulationObserver observer) {
+        if (observer != null && !observers.contains(observer)) {
+            observers.add(observer);
+        }
+    }
+
+    public void removeObserver(SimulationObserver observer) {
+        observers.remove(observer);
+    }
+
+    private void notifyObservers() {
+        List<Car> snapshot = new ArrayList<>(cars);
+        for (SimulationObserver observer : observers) {
+            observer.onSimulationUpdated(snapshot);
+        }
+    }
+
     public void addCar(Car car) {
         cars.add(car);
+        notifyObservers();
     }
 
     public List<Car> getCars() {
@@ -51,6 +70,7 @@ public class CarSimulator {
                 car.startEngine();
             }
         }
+        notifyObservers();
     }
 
     public void gas(int amount) {

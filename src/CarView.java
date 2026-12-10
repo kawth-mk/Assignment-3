@@ -7,7 +7,7 @@ import javax.swing.JPanel;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 
-public class CarView extends JFrame {
+public class CarView extends JFrame implements SimulationObserver {
     public static final int WIDTH = 800;
     public static final int HEIGHT = 560;
     private DrawPanel drawPanel = new DrawPanel(WIDTH, HEIGHT - 80);
@@ -48,6 +48,13 @@ public class CarView extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setVisible(true);
     }
+
+    @Override
+    public void onSimulationUpdated(List<Car> cars) {
+        drawPanel.setCars(cars);
+        repaint();
+    }
+
     public void showCars(List<Car> cars) {
         drawPanel.setCars(cars);
     }
