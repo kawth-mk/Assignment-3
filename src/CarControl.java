@@ -7,4 +7,6 @@ public interface CarControl {
     void stopCars();
     void turboOn();
     void turboOff();
+    void addCar();
+    void removeCar();
 }

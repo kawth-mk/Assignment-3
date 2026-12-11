@@ -30,8 +30,17 @@ public class CarSimulator {
     }
 
     public void addCar(Car car) {
-        cars.add(car);
-        notifyObservers();
+        if (cars.size() < 10 && car != null) {
+            cars.add(car);
+            notifyObservers();
+        }
+    }
+
+    public void removeCar() {
+        if (!cars.isEmpty()){
+            cars.remove(cars.size() - 1);
+            notifyObservers();
+        }
     }
 
     public List<Car> getCars() {

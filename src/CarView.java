@@ -18,7 +18,7 @@ public class CarView extends JFrame implements SimulationObserver {
         add(drawPanel, BorderLayout.CENTER);
 
         JSpinner amount = new JSpinner(new SpinnerNumberModel(50, 0, 100, 1));
-        JPanel buttons = new JPanel(new GridLayout(3, 3));
+        JPanel buttons = new JPanel(new GridLayout(4, 3));
         buttons.add(amount);
 
         JButton gas = new JButton("Gas");
@@ -29,9 +29,14 @@ public class CarView extends JFrame implements SimulationObserver {
         JButton stop = new JButton("Stop");
         JButton turboOn = new JButton("Turbo on");
         JButton turboOff = new JButton("Turbo off");
+        JButton addCar = new JButton("Add car");
+        JButton removeCar = new JButton("Remove car");
 
-        buttons.add(gas); buttons.add(brake); buttons.add(left); buttons.add(right);
-        buttons.add(start); buttons.add(stop); buttons.add(turboOn); buttons.add(turboOff);
+        buttons.add(gas); buttons.add(brake);
+        buttons.add(left); buttons.add(right);
+        buttons.add(start); buttons.add(stop);
+        buttons.add(turboOn); buttons.add(turboOff);
+        buttons.add(addCar); buttons.add(removeCar);
 
         gas.addActionListener(e -> control.gas((int) amount.getValue()));
         brake.addActionListener(e -> control.brake((int) amount.getValue()));
@@ -41,6 +46,8 @@ public class CarView extends JFrame implements SimulationObserver {
         stop.addActionListener(e -> control.stopCars());
         turboOn.addActionListener(e -> control.turboOn());
         turboOff.addActionListener(e -> control.turboOff());
+        addCar.addActionListener(e -> control.addCar());
+        removeCar.addActionListener(e -> control.removeCar());
 
         add(buttons, BorderLayout.SOUTH);
         pack();
